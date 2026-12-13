@@ -1,0 +1,53 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Write project files
+        run: |
+          mkdir -p Sources
+          python3 -c "import base64,pathlib;pathlib.Path('project.yml').write_bytes(base64.b64decode('bmFtZTogSGVsbG9pT1MKCm9wdGlvbnM6CiAgYnVuZGxlSWRQcmVmaXg6IGNvbS55eWIzMjUKICBkZXBsb3ltZW50VGFyZ2V0OgogICAgaU9TOiAiMTYuMCIKICBjcmVhdGVJbnRlcm1lZGlhdGVHcm91cHM6IHRydWUKCnNldHRpbmdzOgogIGJhc2U6CiAgICBDT0RFX1NJR05JTkdfQUxMT1dFRDogIk5PIgogICAgQ09ERV9TSUdOSU5HX1JFUVVJUkVEOiAiTk8iCiAgICBDT0RFX1NJR05fSURFTlRJVFk6ICIiCgp0YXJnZXRzOgogIEhlbGxvaU9TOgogICAgdHlwZTogYXBwbGljYXRpb24KICAgIHBsYXRmb3JtOiBpT1MKICAgIHNvdXJjZXM6CiAgICAgIC0gcGF0aDogU291cmNlcwogICAgc2V0dGluZ3M6CiAgICAgIGJhc2U6CiAgICAgICAgUFJPRFVDVF9CVU5ETEVfSURFTlRJRklFUjogY29tLnl5YjMyNS5oZWxsb2lzCiAgICAgICAgUFJPRFVDVF9OQU1FOiBIZWxsb2lPUwogICAgICAgIEdFTkVSQVRFX0lORk9QTElTVF9GSUxFOiAiWUVTIgogICAgICAgIElORk9QTElTVF9LRVlfQ0ZCdW5kbGVEaXNwbGF5TmFtZTogIkhlbGxvIGlPUyIKICAgICAgICBJTkZPUExJU1RfS0VZX1VJTGF1bmNoU2NyZWVuX0dlbmVyYXRpb246ICJZRVMiCiAgICAgICAgSU5GT1BMSVNUX0tFWV9VSUFwcGxpY2F0aW9uU2NlbmVNYW5pZmVzdF9HZW5lcmF0aW9uOiAiWUVTIgogICAgICAgIElORk9QTElTVF9LRVlfVUlTdXBwb3J0ZWRJbnRlcmZhY2VPcmllbnRhdGlvbnNfaVBob25lOiAiVUlJbnRlcmZhY2VPcmllbnRhdGlvblBvcnRyYWl0IgogICAgICAgIE1BUktFVElOR19WRVJTSU9OOiAiMS4wIgogICAgICAgIENVUlJFTlRfUFJPSkVDVF9WRVJTSU9OOiAiMSIKICAgICAgICBUQVJHRVRFRF9ERVZJQ0VfRkFNSUxZOiAiMSIKICAgICAgICBTV0lGVF9WRVJTSU9OOiAiNS4wIgoKc2NoZW1lczoKICBIZWxsb2lPUzoKICAgIGJ1aWxkOgogICAgICB0YXJnZXRzOgogICAgICAgIEhlbGxvaU9TOiBhbGwKICAgIHJ1bjoKICAgICAgY29uZmlnOiBSZWxlYXNlCg=='))"
+          python3 -c "import base64,pathlib;pathlib.Path('Sources/HelloiOSApp.swift').write_bytes(base64.b64decode('aW1wb3J0IFN3aWZ0VUkKCkBtYWluCnN0cnVjdCBIZWxsb2lPU0FwcDogQXBwIHsKICAgIHZhciBib2R5OiBzb21lIFNjZW5lIHsKICAgICAgICBXaW5kb3dHcm91cCB7CiAgICAgICAgICAgIENvbnRlbnRWaWV3KCkKICAgICAgICB9CiAgICB9Cn0K'))"
+          python3 -c "import base64,pathlib;pathlib.Path('Sources/ContentView.swift').write_bytes(base64.b64decode('aW1wb3J0IFN3aWZ0VUkKCnN0cnVjdCBDb250ZW50VmlldzogVmlldyB7CiAgICBAU3RhdGUgcHJpdmF0ZSB2YXIgdGFwcyA9IDAKCiAgICB2YXIgYm9keTogc29tZSBWaWV3IHsKICAgICAgICBWU3RhY2soc3BhY2luZzogMjApIHsKICAgICAgICAgICAgSW1hZ2Uoc3lzdGVtTmFtZTogImlwaG9uZSIpCiAgICAgICAgICAgICAgICAuZm9udCguc3lzdGVtKHNpemU6IDcyKSkKICAgICAgICAgICAgICAgIC5mb3JlZ3JvdW5kU3R5bGUoLnRpbnQpCgogICAgICAgICAgICBUZXh0KCJIZWxsbywgaU9TISIpCiAgICAgICAgICAgICAgICAuZm9udCgubGFyZ2VUaXRsZS5ib2xkKCkpCgogICAgICAgICAgICBUZXh0KCLov5nkuKogQXBwIOaYr+WcqCBHaXRIdWIgQWN0aW9ucyDkuIrnvJbor5HnmoTvvIznhLblkI7loZ7ov5vkuoYgaURyb2lk44CCIikKICAgICAgICAgICAgICAgIC5mb250KC5zdWJoZWFkbGluZSkKICAgICAgICAgICAgICAgIC5mb3JlZ3JvdW5kU3R5bGUoLnNlY29uZGFyeSkKICAgICAgICAgICAgICAgIC5tdWx0aWxpbmVUZXh0QWxpZ25tZW50KC5jZW50ZXIpCgogICAgICAgICAgICBCdXR0b24gewogICAgICAgICAgICAgICAgdGFwcyArPSAxCiAgICAgICAgICAgIH0gbGFiZWw6IHsKICAgICAgICAgICAgICAgIFRleHQoIueCueaIkSArMSIpCiAgICAgICAgICAgICAgICAgICAgLmZvbnQoLmhlYWRsaW5lKQogICAgICAgICAgICAgICAgICAgIC5wYWRkaW5nKC5ob3Jpem9udGFsLCAyNCkKICAgICAgICAgICAgICAgICAgICAucGFkZGluZygudmVydGljYWwsIDEyKQogICAgICAgICAgICB9CiAgICAgICAgICAgIC5idXR0b25TdHlsZSguYm9yZGVyZWRQcm9taW5lbnQpCiAgICAgICAgICAgIC5idXR0b25Cb3JkZXJTaGFwZSguY2Fwc3VsZSkKCiAgICAgICAgICAgIFRleHQoIuW3sueCuSBcKHRhcHMpIOasoSIpCiAgICAgICAgICAgICAgICAuZm9udCgudGl0bGUzLndlaWdodCgubWVkaXVtKSkKICAgICAgICAgICAgICAgIC5tb25vc3BhY2VkRGlnaXQoKQogICAgICAgIH0KICAgICAgICAucGFkZGluZygzMikKICAgIH0KfQoKI1ByZXZpZXcgewogICAgQ29udGVudFZpZXcoKQp9Cg=='))"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build app (unsigned)
+        run: |
+          xcodebuild \
+            -project HelloiOS.xcodeproj \
+            -scheme HelloiOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package into .ipa
+        run: |
+          mkdir -p Payload
+          cp -R "build/Build/Products/Release-iphoneos/HelloiOS.app" Payload/
+          zip -qry HelloiOS-unsigned.ipa Payload
+          ls -lh HelloiOS-unsigned.ipa
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HelloiOS-unsigned-ipa
+          path: HelloiOS-unsigned.ipa
+          if-no-files-found: error
